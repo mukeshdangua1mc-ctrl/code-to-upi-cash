@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Code to UPI Cash</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            padding: 15px 15px 85px 15px;
+        }
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: #181818;
+            border: 1px solid #2d2d2d;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2d2d2d;
+            padding-bottom: 15px;
+            margin-bottom: 16px;
+        }
+        .header h2 {
+            color: #FF8C00;
+            font-size: 20px;
+            letter-spacing: 0.3px;
+        }
+        .preload-pill {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #FF8C00;
+            background: rgba(255, 140, 0, 0.12);
+            color: #ffb85c;
+            font-weight: 600;
+        }
+        .banner {
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+        .net-error-box {
+            background: rgba(255, 68, 68, 0.14);
+            border: 1px solid #ff5252;
+            color: #ff9494;
+        }
+        .toast-box {
+            background: rgba(255, 140, 0, 0.14);
+            border: 1px solid #FF8C00;
+            color: #ffd199;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            color: #cccccc;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #222222;
+            border: 1px solid #3a3a3a;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+        }
+        input::placeholder {
+            color: #777777;
+        }
+        input:focus {
+            border-color: #FF8C00;
+            background: #262626;
+        }
+        .field-hint {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #9e9e9e;
+        }
+        .field-hint.valid {
+            color: #55efc4;
+        }
+        .field-hint.invalid {
+            color: #ff8a80;
+        }
+        .payout-info {
+            background: rgba(255, 140, 0, 0.08);
+            border: 1px dashed #FF8C00;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #f3f3f3;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .payout-info strong {
+            color: #FF8C00;
+        }
+        .ad-unlock-box {
+            background: #1f1f1f;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+        .ad-unlock-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            margin-bottom: 10px;
+            color: #e5e5e5;
+        }
+        .ad-unlock-top strong {
+            color: #FF8C00;
+        }
+        .watch-ad-btn {
+            width: 100%;
+            padding: 11px;
+            background: rgba(255, 140, 0, 0.15);
+            border: 1px solid #FF8C00;
+            border-radius: 8px;
+            color: #FF8C00;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .watch-ad-btn:hover:not(:disabled) {
+            background: #FF8C00;
+            color: #121212;
+        }
+        .watch-ad-btn:disabled {
+            opacity: 0.7;
+            cursor: default;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #FF8C00;
+            border: 1px solid #FF8C00;
+            border-radius: 10px;
+            color: #121212;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .submit-btn:disabled {
+            background: #242424;
+            border: 1px solid #363636;
+            color: #777777;
+            cursor: not-allowed;
+        }
+        .submit-btn:not(:disabled):active {
+            transform: scale(0.98);
+        }
+        .tutorial-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1f1f1f;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tutorial-card:hover {
+            border-color: #FF8C00;
+            background: #252525;
+        }
+        .tutorial-card:active {
+            transform: scale(0.98);
+        }
+        .tutorial-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .tutorial-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 140, 0, 0.15);
+            border: 1px solid #FF8C00;
+            color: #FF8C00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .tutorial-text h4 {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+        .tutorial-text p {
+            font-size: 12px;
+            color: #b0b0b0;
+        }
+        .tutorial-arrow {
+            color: #FF8C00;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .auth-switch {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #b0b0b0;
+        }
+        .auth-switch span {
+            color: #FF8C00;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .section-title {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #FF8C00;
+        }
+        .card {
+            background: #1f1f1f;
+            border: 1px solid #303030;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .code-text {
+            font-family: monospace;
+            font-size: 14px;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .pending { background: rgba(255, 140, 0, 0.16); color: #FF8C00; border: 1px solid #FF8C00; }
+        .success { background: rgba(46, 204, 113, 0.18); color: #55efc4; border: 1px solid #2ecc71; }
+        .rejected { background: rgba(255, 82, 82, 0.16); color: #ff8a80; border: 1px solid #ff5252; }
+        .card-details {
+            font-size: 12px;
+            color: #bdbdbd;
+            line-height: 1.5;
+        }
+        .profile-box {
+            background: #1f1f1f;
+            border: 1px solid #303030;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .avatar {
+            width: 65px;
+            height: 65px;
+            background: #FF8C00;
+            color: #121212;
+            font-size: 26px;
+            font-weight: bold;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px auto;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .stat-card {
+            background: #1f1f1f;
+            border: 1px solid #303030;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-card h4 {
+            color: #FF8C00;
+            font-size: 18px;
+        }
+        .stat-card p {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-top: 4px;
+        }
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #181818;
+            border: 1px solid #FF8C00;
+            color: #FF8C00;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .logout-btn:hover {
+            background: rgba(255, 140, 0, 0.14);
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 450px;
+            background: #181818;
+            border-top: 1px solid #2d2d2d;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 999;
+            border-radius: 16px 16px 0 0;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.75);
+        }
+        .nav-item {
+            background: none;
+            border: none;
+            color: #888888;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            cursor: pointer;
+            gap: 4px;
+            font-weight: 600;
+            transition: 0.2s;
+            flex: 1;
+        }
+        .nav-item span.icon {
+            font-size: 14px;
+        }
+        .nav-item.active {
+            color: #FF8C00;
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Code To UPI Cash</h2>
+        <span class="preload-pill" id="preloadStatus">Preload: Web Mode</span>
+    </div>
+
+    <div id="netErrorBanner" class="banner net-error-box hidden">
+        No Internet connection! Turn on Internet to continue.
+    </div>
+
+    <div id="toastBanner" class="banner toast-box hidden"></div>
+
+    <!-- AUTH SECTION -->
+    <div id="authSection">
+        <h3 id="authTitle" class="section-title">Create Account (Sign Up)</h3>
+        
+        <div class="form-group" id="nameGroup">
+            <label>Full Name</label>
+            <input type="text" id="userName" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="userEmail" placeholder="example@gmail.com">
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="userPassword" placeholder="Minimum 6 characters">
+        </div>
+
+        <button type="button" class="submit-btn" id="authSubmitBtn" onclick="handleAuth()">Sign Up</button>
+
+        <div class="auth-switch">
+            <p id="authToggleText">Already have an account? <span onclick="switchAuthMode()">Login here</span></p>
+        </div>
+    </div>
+
+    <!-- MAIN APP TABS -->
+    <div id="mainApp" class="hidden">
+        <div id="homeTab">
+            <div class="form-group">
+                <label>Google Play Redeem Code (16 Digits)</label>
+                <input type="text" id="redeemCode" maxlength="19" placeholder="XXXX-XXXX-XXXX-XXXX" oninput="formatCode(this)">
+            </div>
+
+            <div class="form-group">
+                <label>Redeem Code Amount (₹)</label>
+                <input type="number" id="amount" min="10" max="10000" placeholder="e.g. 50 or 100" oninput="calculateCash()">
+            </div>
+
+            <div class="payout-info">
+                <span>You Will Receive in UPI (10% Fee):</span>
+                <strong id="finalCash">₹0</strong>
+            </div>
+
+            <div class="form-group">
+                <label>Your UPI ID (For Cash Payout)</label>
+                <input type="text" id="upiId" placeholder="example@ybl or mobile@paytm" oninput="validateUpiLive()">
+                <div id="upiStatusText" class="field-hint">Format: username@bank (e.g. name@ybl)</div>
+            </div>
+
+            <div class="ad-unlock-box">
+                <div class="ad-unlock-top">
+                    <span>Watch 5 Ads to Unlock Submit</span>
+                    <strong id="adProgressText">0 / 5 Ads</strong>
+                </div>
+                <button type="button" class="watch-ad-btn" id="watchAdBtn" onclick="watchUnlockAd()">
+                    Watch Ad (0 / 5)
+                </button>
+            </div>
+
+            <button type="button" class="submit-btn" id="submitCodeBtn" onclick="submitCode()" disabled>
+                Locked (Watch 5 Ads First)
+            </button>
+
+            <div class="tutorial-card" onclick="openTutorialVideo()">
+                <div class="tutorial-left">
+                    <div class="tutorial-icon">▶</div>
+                    <div class="tutorial-text">
+                        <h4>How to Use (Tutorial)</h4>
+                        <p>Watch step-by-step video guide on YouTube</p>
+                    </div>
+                </div>
+                <span class="tutorial-arrow">›</span>
+            </div>
+        </div>
+
+        <div id="statusTab" class="hidden">
+            <h3 class="section-title">Order History & Live Status</h3>
+            <div id="userHistoryList">Loading transactions...</div>
+        </div>
+
+        <div id="profileTab" class="hidden">
+            <div class="profile-box">
+                <div class="avatar" id="profileAvatar">U</div>
+                <h3 id="profileName" style="font-size: 18px; margin-bottom: 4px;">User</h3>
+                <p id="profileEmail" style="font-size: 13px; color: #b0b0b0;">user@email.com</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4 id="totalOrdersCount">0</h4>
+                    <p>Total Submissions</p>
+                </div>
+                <div class="stat-card">
+                    <h4 id="totalEarnedAmount">₹0</h4>
+                    <p>Total Cash Paid</p>
+                </div>
+            </div>
+
+            <button type="button" class="logout-btn" onclick="logoutUser()">Logout Account</button>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-nav hidden" id="bottomNav">
+    <button type="button" class="nav-item active" id="navHome" onclick="switchTab('home')">
+        <span class="icon">Home</span>
+    </button>
+    <button type="button" class="nav-item" id="navStatus" onclick="switchTab('status')">
+        <span class="icon">Status</span>
+    </button>
+    <button type="button" class="nav-item" id="navProfile" onclick="switchTab('profile')">
+        <span class="icon">Profile</span>
+    </button>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getDatabase, ref, push, set, update, onValue, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBC4xJxJBlSkZjxYvjrHE70hQPPJxTHklQ",
+        authDomain: "code-91667.firebaseapp.com",
+        databaseURL: "https://code-91667-default-rtdb.firebaseio.com",
+        projectId: "code-91667",
+        storageBucket: "code-91667.firebasestorage.app",
+        messagingSenderId: "905122051176",
+        appId: "1:905122051176:web:b6756ea62c7479bedd77dd",
+        measurementId: "G-L0RXHQH8KX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const ordersRef = ref(db, 'redeem_orders');
+    const tutorialRef = ref(db, 'app_settings/tutorialLink');
+
+    let currentUser = null;
+    let isSignUpMode = true;
+    let tutorialVideoUrl = "";
+    let unsubscribeOrders = null;
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    onValue(tutorialRef, (snapshot) => {
+        const val = snapshot.val();
+        tutorialVideoUrl = (typeof val === 'string') ? val.trim() : "";
+    });
+
+    window.openTutorialVideo = function() {
+        if (!isInternetAvailable()) {
+            updateNetworkBanner();
+            showToast("No Internet connection! Please turn on internet first.");
+            return;
+        }
+        if (tutorialVideoUrl && tutorialVideoUrl.startsWith("https://")) {
+            window.open(tutorialVideoUrl, "_blank");
+        } else {
+            showToast("Tutorial video link is not added yet.");
+        }
+    };
+
+    window.switchAuthMode = function() {
+        isSignUpMode = !isSignUpMode;
+        document.getElementById('authTitle').innerText = isSignUpMode ? "Create Account (Sign Up)" : "Welcome Back (Login)";
+        document.getElementById('authSubmitBtn').innerText = isSignUpMode ? "Sign Up" : "Login";
+        document.getElementById('nameGroup').style.display = isSignUpMode ? "block" : "none";
+        document.getElementById('authToggleText').innerHTML = isSignUpMode
+            ? 'Already have an account? <span onclick="switchAuthMode()">Login here</span>'
+            : 'Don\'t have an account? <span onclick="switchAuthMode()">Sign Up here</span>';
+    };
+
+    window.handleAuth = function() {
+        if (!isInternetAvailable()) {
+            updateNetworkBanner();
+            showToast("No Internet connection! Please turn on internet first.");
+            return;
+        }
+
+        const name = document.getElementById('userName').value.trim();
+        const email = document.getElementById('userEmail').value.trim();
+        const password = document.getElementById('userPassword').value.trim();
+
+        if (!email || password.length < 6) {
+            showToast("Enter a valid email and at least 6-character password.");
+            return;
+        }
+
+        if (isSignUpMode) {
+            if (!name) {
+                showToast("Please enter your full name.");
+                return;
+            }
+            createUserWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    const uid = userCredential.user.uid;
+                    return updateProfile(userCredential.user, { displayName: name }).then(() => {
+                        return set(ref(db, 'users/' + uid), {
+                            uid,
+                            name,
+                            email,
+                            authType: 'signup',
+                            updatedAt: new Date().toLocaleString('en-IN')
+                        });
+                    });
+                })
+                .then(() => showToast("Account created successfully!"))
+                .catch((error) => showToast("Sign Up Error: " + error.message));
+        } else {
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    const uid = userCredential.user.uid;
+                    const resolvedName = userCredential.user.displayName || email.split('@')[0];
+                    return update(ref(db, 'users/' + uid), {
+                        uid,
+                        name: resolvedName,
+                        email,
+                        authType: 'login',
+                        updatedAt: new Date().toLocaleString('en-IN')
+                    });
+                })
+                .then(() => showToast("Logged in successfully!"))
+                .catch((error) => showToast("Login Error: " + error.message));
+        }
+    };
+
+    window.logoutUser = function() {
+        signOut(auth).then(() => showToast("Logged out."));
+    };
+
+    onAuthStateChanged(auth, (user) => {
+        if (typeof unsubscribeOrders === "function") {
+            unsubscribeOrders();
+            unsubscribeOrders = null;
+        }
+
+        if (user) {
+            currentUser = user;
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            document.getElementById('bottomNav').classList.remove('hidden');
+
+            const displayName = user.displayName || "User";
+            document.getElementById('profileName').innerText = displayName;
+            document.getElementById('profileEmail').innerText = user.email;
+            document.getElementById('profileAvatar').innerText = displayName.charAt(0).toUpperCase();
+
+            loadUserOrders(user.uid);
+        } else {
+            currentUser = null;
+            document.getElementById('authSection').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('bottomNav').classList.add('hidden');
+        }
+    });
+
+    window.submitCode = function() {
+        if (!isInternetAvailable()) {
+            updateNetworkBanner();
+            showToast("No Internet connection! Please turn on internet first.");
+            return;
+        }
+        if (!currentUser) return;
+
+        if (watchedAdsCount < REQUIRED_ADS) {
+            showToast("Please watch all 5 ads first to unlock Submit.");
+            return;
+        }
+
+        const code = document.getElementById('redeemCode').value.trim().toUpperCase();
+        const cleanCode = code.replace(/[^A-Z0-9]/g, '');
+        const amount = parseFloat(document.getElementById('amount').value);
+        const upi = document.getElementById('upiId').value.trim();
+
+        if (cleanCode.length !== 16) {
+            showToast("Enter a valid 16-character Google Play Redeem Code.");
+            return;
+        }
+        if (!Number.isFinite(amount) || amount < 10) {
+            showToast("Minimum redeem amount is ₹10.");
+            return;
+        }
+        if (!isValidUpi(upi)) {
+            validateUpiLive();
+            showToast("Enter a valid and verified UPI ID format (e.g. name@ybl).");
+            return;
+        }
+
+        const payout = Math.floor(amount * 0.90);
+        const submitBtn = document.getElementById('submitCodeBtn');
+        submitBtn.disabled = true;
+
+        const newOrderRef = push(ordersRef);
+        set(newOrderRef, {
+            uid: currentUser.uid,
+            userName: currentUser.displayName || "User",
+            userEmail: currentUser.email,
+            code,
+            amount,
+            payout,
+            upi,
+            upiVerifiedFormat: true,
+            status: 'pending',
+            time: new Date().toLocaleString('en-IN')
+        }).then(() => {
+            showToast("Submitted to Pending! Check Status tab for updates.");
+            document.getElementById('redeemCode').value = '';
+            document.getElementById('amount').value = '';
+            document.getElementById('upiId').value = '';
+            document.getElementById('finalCash').innerText = '₹0';
+            validateUpiLive();
+            resetAdLock();
+            switchTab('status');
+        }).catch((err) => {
+            submitBtn.disabled = false;
+            showToast("Error: " + err.message);
+        });
+    };
+
+    function loadUserOrders(uid) {
+        const userQuery = query(ordersRef, orderByChild('uid'), equalTo(uid));
+        unsubscribeOrders = onValue(userQuery, (snapshot) => {
+            const userList = document.getElementById('userHistoryList');
+            userList.innerHTML = '';
+
+            let userOrderCount = 0;
+            let userTotalPaid = 0;
+
+            const data = snapshot.val();
+            if (!data) {
+                userList.innerHTML = '<p style="color:#888; font-size:13px;">You haven\'t submitted any redeem codes yet.</p>';
+                document.getElementById('totalOrdersCount').innerText = 0;
+                document.getElementById('totalEarnedAmount').innerText = "₹0";
+                return;
+            }
+
+            const entries = Object.values(data).reverse();
+            entries.forEach((item) => {
+                userOrderCount++;
+                if (item.status === 'success') {
+                    userTotalPaid += Number(item.payout) || 0;
+                }
+
+                const statusClass = ['pending', 'success', 'rejected'].includes(item.status) ? item.status : 'pending';
+                const statusText = statusClass === 'pending' ? 'Pending' : (statusClass === 'success' ? 'Success' : 'Rejected');
+                const safeCode = escapeHtml(item.code || '');
+                const maskedCode = safeCode.length >= 8 ? safeCode.slice(0, 4) + '-XXXX-XXXX-' + safeCode.slice(-4) : safeCode;
+
+                userList.innerHTML += `
+                    <div class="card">
+                        <div class="card-top">
+                            <span class="code-text">${maskedCode}</span>
+                            <span class="badge ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="card-details">
+                            Code Value: <b>₹${Number(item.amount) || 0}</b> | Payout: <b style="color:#FF8C00;">₹${Number(item.payout) || 0}</b><br>
+                            UPI ID: ${escapeHtml(item.upi)}<br>
+                            Time: ${escapeHtml(item.time)}
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('totalOrdersCount').innerText = userOrderCount;
+            document.getElementById('totalEarnedAmount').innerText = "₹" + userTotalPaid;
+        });
+    }
+</script>
+
+<script>
+    const REQUIRED_ADS = 5;
+    // Set to true ONLY when testing ad unlock inside a plain browser before Android Builder is connected
+    const ALLOW_BROWSER_AD_SIMULATION = false;
+
+    let watchedAdsCount = 0;
+    let isUnityAdPreloaded = false;
+    let isWaitingForAdResult = false;
+
+    function hasNativeOrParentAdBridge() {
+        return Boolean(
+            (window.UnityAdsBridge && typeof window.UnityAdsBridge.showAd === "function") ||
+            (window.parent && window.parent !== window)
+        );
+    }
+
+    function isValidUpi(upi) {
+        return /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$/.test(String(upi || "").trim());
+    }
+
+    function validateUpiLive() {
+        const input = document.getElementById("upiId");
+        const hint = document.getElementById("upiStatusText");
+        if (!input || !hint) return;
+
+        const val = input.value.trim();
+        hint.classList.remove("valid", "invalid");
+
+        if (!val) {
+            hint.innerText = "Format: username@bank (e.g. name@ybl)";
+            return;
+        }
+        if (isValidUpi(val)) {
+            hint.innerText = "UPI ID format verified";
+            hint.classList.add("valid");
+        } else {
+            hint.innerText = "Invalid UPI format (must have @ and bank handle)";
+            hint.classList.add("invalid");
+        }
+    }
+
+    function showToast(msg) {
+        const el = document.getElementById("toastBanner");
+        if (!el) return;
+        el.innerText = msg;
+        el.classList.remove("hidden");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3500);
+    }
+
+    function emitUnitySignal(signalType, placementName = "default") {
+        if (!hasNativeOrParentAdBridge()) {
+            updatePreloadBadge(ALLOW_BROWSER_AD_SIMULATION ? "Preload: Test Mode" : "Preload: Web Mode");
+            return false;
+        }
+
+        if (signalType === "preload_ad") {
+            isUnityAdPreloaded = false;
+            updatePreloadBadge("Preload: Loading...");
+
+            if (window.UnityAdsBridge && typeof window.UnityAdsBridge.preloadAd === "function") {
+                window.UnityAdsBridge.preloadAd(placementName);
+            } else if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: "UNITY_PRELOAD_AD", placement: placementName }, "*");
+            }
+            return true;
+        }
+
+        if (signalType === "show_ad") {
+            isUnityAdPreloaded = false;
+            isWaitingForAdResult = true;
+            updatePreloadBadge("Preload: Showing...");
+
+            if (window.UnityAdsBridge && typeof window.UnityAdsBridge.showAd === "function") {
+                window.UnityAdsBridge.showAd(placementName);
+            } else if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: "UNITY_SHOW_AD", placement: placementName }, "*");
+            }
+            return true;
+        }
+        return false;
+    }
+
+    // Call this from Android/Unity/WebView bridge when an ad is completed
+    window.onUnityAdCompleted = function() {
+        if (!isWaitingForAdResult && !ALLOW_BROWSER_AD_SIMULATION) return;
+        isWaitingForAdResult = false;
+
+        if (watchedAdsCount < REQUIRED_ADS) {
+            watchedAdsCount++;
+            updateAdLockUI();
+            showToast("Ad verified (" + watchedAdsCount + " / " + REQUIRED_ADS + ")");
+        }
+        emitUnitySignal("preload_ad", "unlock_submit_ad");
+    };
+
+    window.onUnityAdFailedOrSkipped = function(reason = "Ad not completed") {
+        isWaitingForAdResult = false;
+        updateAdLockUI();
+        showToast(reason);
+        emitUnitySignal("preload_ad", "unlock_submit_ad");
+    };
+
+    window.onUnityAdPreloaded = function() {
+        isUnityAdPreloaded = true;
+        updatePreloadBadge("Preload: Ready");
+    };
+
+    window.addEventListener("message", function(event) {
+        const data = event && event.data;
+        if (!data || typeof data !== "object") return;
+
+        if (data.type === "UNITY_AD_PRELOADED") {
+            window.onUnityAdPreloaded();
+        } else if (data.type === "UNITY_AD_COMPLETED" || data.type === "UNITY_AD_REWARDED") {
+            window.onUnityAdCompleted();
+        } else if (data.type === "UNITY_AD_FAILED" || data.type === "UNITY_AD_SKIPPED") {
+            window.onUnityAdFailedOrSkipped(data.message || "Ad not completed");
+        }
+    });
+
+    function updatePreloadBadge(text) {
+        const el = document.getElementById("preloadStatus");
+        if (el) el.innerText = text;
+    }
+
+    function watchUnlockAd() {
+        if (!isInternetAvailable()) {
+            updateNetworkBanner();
+            showToast("No Internet connection! Please turn on internet first.");
+            return;
+        }
+        if (watchedAdsCount >= REQUIRED_ADS || isWaitingForAdResult) return;
+
+        const sent = emitUnitySignal("show_ad", "unlock_submit_ad");
+        if (!sent) {
+            if (ALLOW_BROWSER_AD_SIMULATION) {
+                isWaitingForAdResult = true;
+                window.onUnityAdCompleted();
+            } else {
+                showToast("Unity Ads is not connected yet. Connect in Android Builder or enable test mode.");
+            }
+        }
+    }
+
+    function updateAdLockUI() {
+        const progressEl = document.getElementById("adProgressText");
+        const watchBtn = document.getElementById("watchAdBtn");
+        const submitBtn = document.getElementById("submitCodeBtn");
+
+        progressEl.innerText = watchedAdsCount + " / " + REQUIRED_ADS + " Ads";
+
+        if (watchedAdsCount >= REQUIRED_ADS) {
+            watchBtn.innerText = "5 / 5 Ads Watched (Unlocked)";
+            watchBtn.disabled = true;
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Submit to Pending";
+        } else {
+            watchBtn.innerText = "Watch Ad (" + watchedAdsCount + " / " + REQUIRED_ADS + ")";
+            watchBtn.disabled = false;
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Locked (Watch " + (REQUIRED_ADS - watchedAdsCount) + " More Ads)";
+        }
+    }
+
+    function resetAdLock() {
+        watchedAdsCount = 0;
+        isWaitingForAdResult = false;
+        updateAdLockUI();
+        emitUnitySignal("preload_ad", "unlock_submit_ad");
+    }
+
+    function isInternetAvailable() {
+        return navigator.onLine !== false;
+    }
+
+    function updateNetworkBanner() {
+        const banner = document.getElementById("netErrorBanner");
+        if (!banner) return;
+        banner.classList.toggle("hidden", isInternetAvailable());
+    }
+
+    window.addEventListener("offline", () => {
+        updateNetworkBanner();
+        showToast("Internet is OFF! Please turn on your internet connection.");
+    });
+
+    window.addEventListener("online", updateNetworkBanner);
+
+    window.addEventListener("DOMContentLoaded", () => {
+        updateNetworkBanner();
+        validateUpiLive();
+        emitUnitySignal("preload_ad", "app_open_preload");
+        updateAdLockUI();
+    });
+
+    function switchTab(tabName) {
+        ['home', 'status', 'profile'].forEach((t) => {
+            const cap = t.charAt(0).toUpperCase() + t.slice(1);
+            document.getElementById(t + 'Tab').classList.toggle('hidden', t !== tabName);
+            document.getElementById('nav' + cap).classList.toggle('active', t === tabName);
+        });
+    }
+
+    function calculateCash() {
+        const amt = parseFloat(document.getElementById('amount').value) || 0;
+        const cash = amt > 0 ? Math.floor(amt * 0.90) : 0;
+        document.getElementById('finalCash').innerText = "₹" + cash;
+    }
+
+    function formatCode(input) {
+        const val = input.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 16);
+        const formatted = val.match(/.{1,4}/g);
+        input.value = formatted ? formatted.join('-') : '';
+    }
+</script>
+
+</body>
+</html>
